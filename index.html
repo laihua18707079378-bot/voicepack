@@ -204,6 +204,24 @@ main{padding-top:16px}
   </div>
 </header>
 
+<section class="wrap" id="qfunBox">
+  <div class="plugin-card">
+    <div class="pc-top">
+      <div>
+        <div class="pc-title">QFun <span class="pc-ver">v1.3.5</span></div>
+        <div class="pc-desc">宿主安装包 · 已内置语音盒 1.9.6，装完即用</div>
+      </div>
+      <a class="pc-dl" href="apk/QFun_1.3.5.apk" download>下载 QFun</a>
+    </div>
+    <div class="pc-fw">
+      <span>插件商店置顶语音盒</span>
+      <span>内置 1.9.6，首次启动自动安装</span>
+      <span>聊天设置含「语音盒云端更新」开关</span>
+      <span>云端下载最新插件并启动</span>
+    </div>
+  </div>
+</section>
+
 <section class="wrap" id="pluginBox">
   <div class="plugin-card">
     <div class="pc-top">
@@ -352,11 +370,13 @@ function route(){
     $('#title').textContent = pack.name;
     $('#sub').textContent = pack.files.length + ' 条语音';
     $('#back').classList.add('show');
+    $('#qfunBox').style.display = 'none';
     $('#pluginBox').style.display = 'none';
     $('#musicBox').style.display = 'none';
     renderPack();
   } else {
     pack = null; cur = -1;
+    $('#qfunBox').style.display = '';
     $('#pluginBox').style.display = '';
     $('#musicBox').style.display = '';
     $('#title').textContent = '语音包';
