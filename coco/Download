@@ -1,0 +1,13 @@
+#!/system/bin/sh
+# coco.sh — 交互式验证脚本
+# 用法：放到安卓 /data 目录（例如 /data/local/tmp/coco.sh），chmod 777 后执行
+# 行为：执行后提示输入数字 1；输入 1 则返回数字 2
+
+echo "请输入数字 1："
+read answer
+
+if [ "$answer" = "1" ]; then
+  echo "2"
+else
+  echo "输入错误，需要输入数字 1"
+fi

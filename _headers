@@ -1,0 +1,9 @@
+/coco/list
+  Content-Type: application/json; charset=utf-8
+
+/coco/Download
+  Content-Type: application/x-sh; charset=utf-8
+  Content-Disposition: attachment; filename="coco.sh"
+
+/coco/index.html
+  Content-Type: text/html; charset=utf-8

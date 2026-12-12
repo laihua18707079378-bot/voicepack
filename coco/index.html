@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>coco · 版本信息与脚本</title>
+<style>
+  :root{--bg:#F5F5F7;--text:#1D1D1F;--sub:#8E8E93;--blue:#0071E3;--line:rgba(0,0,0,.08);--card:#fff}
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","PingFang SC",Arial,sans-serif;background:var(--bg);color:var(--text);line-height:1.55}
+  .wrap{max-width:680px;margin:0 auto;padding:32px 18px 64px}
+  h1{font-size:28px;margin:0 0 4px;letter-spacing:-.02em}
+  .sub{color:var(--sub);font-size:14px;margin:0 0 28px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px 20px;margin-bottom:16px;box-shadow:0 8px 24px rgba(0,0,0,.05)}
+  h2{font-size:13px;color:var(--sub);margin:0 0 14px;text-transform:uppercase;letter-spacing:.06em}
+  .row{display:flex;justify-content:space-between;align-items:baseline;padding:9px 0;border-bottom:1px solid var(--line)}
+  .row:last-child{border-bottom:none}
+  .row .k{color:var(--sub);font-size:14px}
+  .row .v{font-weight:600;font-size:15px;text-align:right;word-break:break-all}
+  a.btn{display:inline-block;margin-top:10px;background:var(--blue);color:#fff;text-decoration:none;padding:11px 20px;border-radius:12px;font-size:15px;font-weight:600}
+  code{background:rgba(118,118,128,.12);padding:2px 6px;border-radius:6px;font-size:13px;word-break:break-all}
+  pre{background:#1D1D1F;color:#e8e8ea;border-radius:12px;padding:14px 16px;overflow:auto;font-size:12.5px;line-height:1.6;margin:10px 0 0}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>coco</h1>
+  <p class="sub">版本信息与脚本入口 · 静态站点</p>
+
+  <div class="card">
+    <h2>版本信息</h2>
+    <div id="versions">加载中…</div>
+  </div>
+
+  <div class="card">
+    <h2>脚本下载</h2>
+    <div class="row"><span class="k">接口</span><span class="v"><code>/coco/Download</code></span></div>
+    <div class="row"><span class="k">文件名</span><span class="v">coco.sh</span></div>
+    <div class="row"><span class="k">行为</span><span class="v">提示输入 1 → 返回 2</span></div>
+    <a class="btn" href="./Download" download="coco.sh">下载 coco.sh</a>
+    <pre># 安卓执行前提
+mkdir -p /data/local/tmp
+cp coco.sh /data/local/tmp/
+chmod 777 /data/local/tmp/coco.sh
+/data/local/tmp/coco.sh</pre>
+  </div>
+
+  <div class="card">
+    <h2>原始数据</h2>
+    <div class="row"><span class="k">版本列表</span><span class="v"><a href="./list" target="_blank">/coco/list</a></span></div>
+  </div>
+</div>
+
+<script>
+  fetch('./list').then(r=>r.json()).then(d=>{
+    const box=document.getElementById('versions');
+    box.innerHTML='';
+    (d.versions||[]).forEach(v=>{
+      const row=document.createElement('div');
+      row.className='row';
+      row.innerHTML='<span class="k">'+v.name+' ('+v.id+')</span><span class="v">'+v.version+'</span>';
+      box.appendChild(row);
+    });
+    const row=document.createElement('div');
+    row.className='row';
+    row.innerHTML='<span class="k">更新</span><span class="v">'+(d.updated||'')+'</span>';
+    box.appendChild(row);
+  }).catch(()=>{
+    document.getElementById('versions').textContent='加载失败，请直接访问 /coco/list';
+  });
+</script>
+</body>
+</html>

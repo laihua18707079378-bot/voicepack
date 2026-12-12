@@ -1,0 +1,37 @@
+{
+  "site": "语音包 · 插件分发站",
+  "url": "https://mcer.dpdns.org",
+  "updated": "2026-11-20",
+  "versions": [
+    {
+      "id": "voicebox",
+      "name": "语音盒",
+      "version": "1.9.6",
+      "author": "nl",
+      "type": "java",
+      "latest": "https://mcer.dpdns.org/plugin/latest.json",
+      "zip": "https://mcer.dpdns.org/plugin/voicebox.zip"
+    },
+    {
+      "id": "musicbox",
+      "name": "音乐盒",
+      "version": "1.0.0",
+      "author": "nl",
+      "type": "java",
+      "latest": "https://mcer.dpdns.org/plugin/musicbox_latest.json",
+      "zip": "https://mcer.dpdns.org/plugin/musicbox.apk"
+    }
+  ],
+  "coco": {
+    "script": "/coco/Download",
+    "file": "coco.sh",
+    "version": "1.0.0",
+    "desc": "执行后提示输入数字 1，输入 1 后返回数字 2",
+    "require": "需放到安卓 /data 目录（如 /data/local/tmp）并赋予 777 权限方可执行"
+  },
+  "stats": {
+    "packs": 192,
+    "files": 9911,
+    "songs": 17
+  }
+}
