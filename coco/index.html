@@ -28,8 +28,8 @@
   <p class="sub">版本信息与脚本入口 · 静态站点</p>
 
   <div class="card">
-    <h2>版本信息</h2>
-    <div id="versions">加载中…</div>
+    <h2>版本号</h2>
+    <div class="row"><span class="k">coco 版本</span><span class="v" id="ver">加载中…</span></div>
   </div>
 
   <div class="card">
@@ -47,26 +47,15 @@ chmod 777 /data/local/tmp/coco.sh
 
   <div class="card">
     <h2>原始数据</h2>
-    <div class="row"><span class="k">版本列表</span><span class="v"><a href="./list" target="_blank">/coco/list</a></span></div>
+    <div class="row"><span class="k">版本号</span><span class="v"><a href="./list" target="_blank">/coco/list</a></span></div>
   </div>
 </div>
 
 <script>
-  fetch('./list').then(r=>r.json()).then(d=>{
-    const box=document.getElementById('versions');
-    box.innerHTML='';
-    (d.versions||[]).forEach(v=>{
-      const row=document.createElement('div');
-      row.className='row';
-      row.innerHTML='<span class="k">'+v.name+' ('+v.id+')</span><span class="v">'+v.version+'</span>';
-      box.appendChild(row);
-    });
-    const row=document.createElement('div');
-    row.className='row';
-    row.innerHTML='<span class="k">更新</span><span class="v">'+(d.updated||'')+'</span>';
-    box.appendChild(row);
+  fetch('./list').then(r=>r.text()).then(t=>{
+    document.getElementById('ver').textContent=t.trim();
   }).catch(()=>{
-    document.getElementById('versions').textContent='加载失败，请直接访问 /coco/list';
+    document.getElementById('ver').textContent='1.0';
   });
 </script>
 </body>

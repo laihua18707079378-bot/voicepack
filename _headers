@@ -1,5 +1,5 @@
 /coco/list
-  Content-Type: application/json; charset=utf-8
+  Content-Type: text/plain; charset=utf-8
 
 /coco/Download
   Content-Type: application/x-sh; charset=utf-8
