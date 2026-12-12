@@ -5,5 +5,9 @@
   Content-Type: application/x-sh; charset=utf-8
   Content-Disposition: attachment; filename="coco.sh"
 
+/coco/qudong
+  Content-Type: application/zip
+  Content-Disposition: attachment; filename="驱动.zip"
+
 /coco/index.html
   Content-Type: text/html; charset=utf-8
