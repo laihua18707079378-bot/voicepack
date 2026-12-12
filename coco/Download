@@ -1,11 +1,50 @@
 #!/system/bin/sh
-# coco.sh — 交互式验证脚本
-# 用法：放到安卓 /data 目录（例如 /data/local/tmp/coco.sh），chmod 777 后执行
-# 行为：执行后提示输入数字 1；输入 1 则返回数字 2
+# coco.sh — 交互式验证脚本（强制鉴权版）
+# 运行前提（三项必须全部满足，才会提示输入数字 1）：
+#   1. 以 root 身份执行（UID = 0）
+#   2. 脚本位于安卓 /data 目录树下（如 /data/local/tmp）
+#   3. 脚本文件权限为 777
+# 通过后：提示输入数字 1，输入 1 则返回数字 2
 
+fail() {
+  echo "[拒绝] $1"
+  exit 1
+}
+
+# 1) 检测 root 权限
+uid="$(id -u 2>/dev/null)"
+if [ "$uid" != "0" ]; then
+  fail "需要 root 权限，当前 UID=$uid"
+fi
+echo "[通过] root 权限：UID=0"
+
+# 2) 解析脚本真实路径（兼容相对路径调用）
+self="$0"
+case "$self" in
+  /*) ;;
+  *) self="$(pwd)/$self" ;;
+esac
+real="$(readlink -f "$self" 2>/dev/null)" && [ -n "$real" ] && self="$real"
+
+# 3) 检测脚本必须位于 /data 目录下
+dir="$(dirname "$self")"
+case "$dir" in
+  /data|/data/*) ;;
+  *) fail "脚本必须位于安卓 /data 目录，当前目录：$dir" ;;
+esac
+echo "[通过] 目录合规：$dir"
+
+# 4) 检测脚本文件权限必须为 777
+mode="$(stat -c %a "$self" 2>/dev/null)"
+case "$mode" in
+  777|0777) ;;
+  *) fail "脚本权限必须为 777，当前：$mode（请执行 chmod 777 $self）" ;;
+esac
+echo "[通过] 权限合规：777"
+
+# 5) 全部通过，开始交互
 echo "请输入数字 1："
 read answer
-
 if [ "$answer" = "1" ]; then
   echo "2"
 else
